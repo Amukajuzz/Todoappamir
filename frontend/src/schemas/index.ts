@@ -1,16 +1,9 @@
 import { z } from 'zod';
 
-/**
- * ZOD - TypeScript-first валидация схем
- *
- * Преимущества:
- * - Типизация из схемы
- * - Валидация на клиенте
- * - Сообщения об ошибках
- * - Трансформация данных
- */
+/*
+ ZOD - TypeScript-first валидация схем
+*/
 
-// ====== AUTH SCHEMAS ======
 
 export const registerSchema = z.object({
     username: z
@@ -59,7 +52,6 @@ export const changePasswordSchema = z.object({
     path: ['confirmPassword']
 });
 
-// ====== TODO SCHEMAS ======
 
 export const todoSchema = z.object({
     title: z
@@ -93,7 +85,6 @@ export const todoSchema = z.object({
 
 export const todoUpdateSchema = todoSchema.partial();
 
-// ====== FILTER SCHEMAS ======
 
 export const filterSchema = z.object({
     completed: z
@@ -129,7 +120,6 @@ export const filterSchema = z.object({
         .default(50)
 });
 
-// ====== TYPE INFERENCE ======
 // Извлекаем TypeScript типы из Zod схем
 
 export type RegisterInput = z.infer<typeof registerSchema>;
@@ -139,10 +129,9 @@ export type TodoInput = z.infer<typeof todoSchema>;
 export type TodoUpdateInput = z.infer<typeof todoUpdateSchema>;
 export type FilterInput = z.infer<typeof filterSchema>;
 
-// ====== VALIDATION HELPERS ======
 
-/**
- * Валидация с возвратом ошибок
+/*
+ Валидация с возвратом ошибок
  */
 export const validateForm = (schema, data) => {
     const result = schema.safeParse(data);
@@ -161,8 +150,8 @@ export const validateForm = (schema, data) => {
     return { success: false, errors };
 };
 
-/**
- * Парсинг с выбросом исключения
+/*
+ Парсинг с выбросом исключения
  */
 export const parseForm = (schema, data) => {
     return schema.parse(data);

@@ -73,16 +73,6 @@ import { ref, computed } from 'vue';
 import { useLogin, useRegister } from '../composables/useApi.js';
 import { loginSchema, registerSchema, validateForm } from '../schemas/index.ts';
 
-/**
- * LOGIN/REGISTER COMPONENT
- *
- * Демонстрирует:
- * - Reactive refs
- * - Computed properties
- * - Form validation с Zod
- * - composables mutations
- * - Обработку ошибок
- */
 
 const isRegisterMode = ref(false);
 const formData = ref({

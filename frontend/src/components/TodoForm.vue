@@ -13,9 +13,9 @@
 
       <div class="form-group">
         <select v-model="formData.priority">
-          <option value="low">🟢 Low</option>
-          <option value="medium">🟡 Medium</option>
-          <option value="high">🔴 High</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
         </select>
       </div>
 
@@ -67,10 +67,7 @@
 <script setup>
 import { ref } from 'vue';
 
-/**
- * TODO FORM COMPONENT (SIMPLIFIED)
- * Без Zod валидации для надежности
- */
+
 
 defineProps({
   isLoading: {

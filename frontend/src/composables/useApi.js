@@ -3,12 +3,11 @@ import { authAPI, todoAPI } from '../api/client.js';
 import { useAuthStore } from '../store/index.js';
 import { computed } from 'vue';
 
-/**
- * TANSTACK QUERY HOOKS
- * Использует Pinia store для аутентификации
+/*
+ TANSTACK QUERY HOOKS
+ Использует Pinia store для аутентификации
  */
 
-// ====== AUTH QUERIES ======
 
 export function useCurrentUser() {
     const authStore = useAuthStore();
@@ -71,7 +70,6 @@ export function useLogout() {
     });
 }
 
-// ====== TODO QUERIES ======
 
 export function useTodos(filters) {
     return useQuery({

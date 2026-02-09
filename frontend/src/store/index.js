@@ -1,17 +1,5 @@
 import { defineStore } from 'pinia';
 
-/**
- * PINIA - Официальный стейт-менеджмент для Vue 3
- *
- * Преимущества:
- * ✅ Официальная поддержка Vue
- * ✅ TypeScript из коробки
- * ✅ DevTools
- * ✅ Простой синтаксис
- * ✅ Composition API стиль
- */
-
-// ====== AUTH STORE ======
 
 export const useAuthStore = defineStore('auth', {
     // STATE
@@ -22,13 +10,11 @@ export const useAuthStore = defineStore('auth', {
         isAuthenticated: false
     }),
 
-    // GETTERS (вычисляемые свойства)
     getters: {
         currentUser: (state) => state.user,
         isLoggedIn: (state) => state.isAuthenticated
     },
 
-    // ACTIONS (методы)
     actions: {
         // Установить пользователя и токены
         setAuth(user, tokens) {
@@ -85,7 +71,6 @@ export const useAuthStore = defineStore('auth', {
     }
 });
 
-// ====== TODO STORE ======
 
 export const useTodoStore = defineStore('todo', {
     state: () => ({

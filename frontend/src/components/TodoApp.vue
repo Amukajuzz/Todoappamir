@@ -115,10 +115,7 @@ import { useTodoStore } from '../store/index.js';
 import TodoForm from './TodoForm.vue';
 import TodoItem from './TodoItem.vue';
 
-/**
- * TODO APP COMPONENT
- * Использует Pinia store для выбора todos
- */
+
 
 const todoStore = useTodoStore();
 

@@ -12,8 +12,8 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-/**
- * MIDDLEWARE
+/*
+ MIDDLEWARE
  */
 app.use(cors({
     origin: process.env.CLIENT_URL || 'http://localhost:5173',
@@ -25,8 +25,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(requestLogger);
 
-/**
- * ROUTES
+/*
+ ROUTES
  */
 app.get('/health', (req, res) => {
     res.status(200).json({
@@ -39,14 +39,14 @@ app.get('/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/todos', todoRoutes);
 
-/**
- * ERROR HANDLING
+/*
+ ERROR HANDLING
  */
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-/**
- * START SERVER
+/*
+ START SERVER
  */
 const startServer = async () => {
     try {
@@ -54,13 +54,11 @@ const startServer = async () => {
 
         app.listen(PORT, () => {
             console.log(`
-╔════════════════════════════════════════╗
-║   🚀 TODO API Server with Auth         ║
-║   📍 Port: ${PORT}                        ║
-║   🌍 Environment: ${process.env.NODE_ENV || 'development'}       ║
-║   📝 API: http://localhost:${PORT}/api    ║
-║   🔐 Auth: JWT Authentication          ║
-╚════════════════════════════════════════╝
+            
+   TODO API Server with Auth         
+   Port: ${PORT}                        
+   Environment: ${process.env.NODE_ENV || 'development'}       
+   API: http://localhost:${PORT}/api            
       `);
         });
     } catch (error) {

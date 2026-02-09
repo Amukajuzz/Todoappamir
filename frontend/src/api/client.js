@@ -1,14 +1,14 @@
 import axios from 'axios';
 
-/**
- * AXIOS API CLIENT
- *
- * Axios vs Fetch:
- * ✅ Автоматическое преобразование JSON
- * ✅ Перехватчики (interceptors)
- * ✅ Отмена запросов
- * ✅ Защита от CSRF
- * ✅ Прогресс загрузки
+/*
+  AXIOS API CLIENT
+
+  Axios vs Fetch:
+  Автоматическое преобразование JSON
+  Перехватчики (interceptors)
+  Отмена запросов
+  Защита от CSRF
+  Прогресс загрузки
  */
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
@@ -22,9 +22,9 @@ const api = axios.create({
     }
 });
 
-/**
- * REQUEST INTERCEPTOR
- * Автоматически добавляет JWT токен к каждому запросу
+/*
+  INTERCEPTOR
+ Автоматически добавляет JWT токен к каждому запросу
  */
 api.interceptors.request.use(
     (config) => {
@@ -35,7 +35,7 @@ api.interceptors.request.use(
             config.headers.Authorization = `Bearer ${token}`;
         }
 
-        console.log(`🚀 ${config.method.toUpperCase()} ${config.url}`);
+        console.log(`${config.method.toUpperCase()} ${config.url}`);
 
         return config;
     },
@@ -45,13 +45,13 @@ api.interceptors.request.use(
     }
 );
 
-/**
- * RESPONSE INTERCEPTOR
- * Обрабатывает ответы и автоматически обновляет токены
+/*
+ RESPONSE INTERCEPTOR
+ Обрабатывает ответы и автоматически обновляет токены
  */
 api.interceptors.response.use(
     (response) => {
-        console.log(`✅ ${response.status} ${response.config.url}`);
+        console.log(`${response.status} ${response.config.url}`);
         return response;
     },
     async (error) => {
@@ -93,16 +93,15 @@ api.interceptors.response.use(
             }
         }
 
-        console.error(`❌ ${error.response?.status} ${error.config?.url}`, error.response?.data);
+        console.error(`${error.response?.status} ${error.config?.url}`, error.response?.data);
         return Promise.reject(error);
     }
 );
 
-/**
- * API МЕТОДЫ
+/*
+ API МЕТОДЫ
  */
 
-// ====== AUTH API ======
 
 export const authAPI = {
     register: (data) => api.post('/auth/register', data),
@@ -114,7 +113,6 @@ export const authAPI = {
     refreshToken: (refreshToken) => api.post('/auth/refresh', { refreshToken })
 };
 
-// ====== TODO API ======
 
 export const todoAPI = {
     // Получить все todos с фильтрами
@@ -132,31 +130,22 @@ export const todoAPI = {
         return api.get('/todos', { params: cleanParams });
     },
 
-    // Получить todo по ID
     getById: (id) => api.get(`/todos/${id}`),
 
-    // Создать todo
     create: (data) => api.post('/todos', data),
 
-    // Обновить todo
     update: (id, data) => api.put(`/todos/${id}`, data),
 
-    // Удалить todo
     delete: (id) => api.delete(`/todos/${id}`),
 
-    // Переключить статус
     toggleComplete: (id) => api.patch(`/todos/${id}/toggle`),
 
-    // Массовое обновление
     bulkUpdate: (ids, updateData) => api.put('/todos/bulk', { ids, updateData }),
 
-    // Массовое удаление
     bulkDelete: (ids) => api.delete('/todos/bulk', { data: { ids } }),
 
-    // Статистика
     getStatistics: () => api.get('/todos/statistics'),
 
-    // По приоритету
     getByPriority: (priority) => api.get(`/todos/priority/${priority}`)
 };
 

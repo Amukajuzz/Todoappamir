@@ -25,11 +25,6 @@ import { useLogout } from './composables/useApi.js';
 import LoginForm from './components/LoginForm.vue';
 import TodoApp from './components/TodoApp.vue';
 
-/**
- * MAIN APP COMPONENT
- *
- * Vue 3 Composition API с Pinia
- */
 
 const authStore = useAuthStore();
 const logoutMutation = useLogout();

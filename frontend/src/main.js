@@ -3,11 +3,6 @@ import { createPinia } from 'pinia';
 import { VueQueryPlugin } from '@tanstack/vue-query';
 import App from './App.vue';
 
-/**
- * MAIN ENTRY POINT
- *
- * Инициализация Vue 3 приложения с плагинами
- */
 
 const app = createApp(App);
 
