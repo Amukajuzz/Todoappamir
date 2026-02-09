@@ -1,0 +1,18 @@
+# Используем стабильную версию Node.js
+FROM node:20-alpine
+
+# Указываем рабочую директорию
+WORKDIR /app
+
+# Копируем package.json и устанавливаем зависимости
+COPY package*.json ./
+RUN npm install --production
+
+# Копируем остальной код
+COPY . .
+
+# Открываем порт сервера
+EXPOSE 5000
+
+# Запускаем приложение
+CMD ["npm", "start"]

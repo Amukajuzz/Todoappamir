@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # База данных
+  mongodb:
+    image: mongo:latest
+    container_name: todo_db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # Бэкенд
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.backend
+    container_name: todo_api
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/todoapp
+      - JWT_SECRET=your_super_secret_key
+      - CLIENT_URL=http://localhost:80
+    depends_on:
+      - mongodb
+
+  # Фронтенд
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+    container_name: todo_client
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
